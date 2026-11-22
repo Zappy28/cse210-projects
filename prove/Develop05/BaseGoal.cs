@@ -6,7 +6,7 @@ abstract class BaseGoal
     private bool _complete;
     private string _goalType;
 
-    public BaseGoal(string name, string description, int points, bool complete, string goalType)
+    protected BaseGoal(string name, string description, int points, bool complete, string goalType)
     {
         _name = name;
         _description = description;
@@ -15,13 +15,38 @@ abstract class BaseGoal
         _goalType = goalType;
     }
 
-    public BaseGoal(string goalType)
+    protected BaseGoal(string goalType)
     {
         SetName();
         SetDescription();
         SetPoints();
         _complete = false;
         _goalType = goalType;
+    }
+
+    protected static int ReadInt(string prompt)
+    {
+        int value;
+        Console.Write(prompt);
+        while (!int.TryParse(Console.ReadLine(), out value))
+            Console.Write("Enter a whole number: ");
+        return value;
+    }
+
+    protected int GetPoints()
+    {
+        return _points;
+    }
+
+    protected bool IsComplete()
+    {
+        return _complete;
+    }
+
+    protected int MarkComplete()
+    {
+        _complete = true;
+        return _points; 
     }
 
     private void SetName()
@@ -38,8 +63,7 @@ abstract class BaseGoal
 
     private void SetPoints()
     {
-        Console.Write($"What is the points for {_name} goal: ");
-        _points = int.Parse(Console.ReadLine());
+        _points = ReadInt($"What is the points for {_name} goal: ");
     }
 
     public virtual string GetConsoleString()
@@ -53,10 +77,9 @@ abstract class BaseGoal
         return $"[{completeString}] {_goalType} Goal Name: {_name}, Description: {_description}, Points: {_points}";
     }
 
-    public int MarkComplete()
+    public virtual string GetFileSystemString()
     {
-        _complete = true;
-        return _points;
+        return $"{_goalType}|{_name}|{_description}|{_points}|{_complete}";
     }
 
     public abstract int RecordEvent();
