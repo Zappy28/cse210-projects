@@ -19,7 +19,13 @@ class Reservation
 
     public void Cancel()
     {
-        
+        if (_isCancelled)
+        {
+            return;
+        }
+
+        _isCancelled = true;
+        _seat.Release();
     }
 
     public string GetConfirmationCode()
@@ -29,10 +35,43 @@ class Reservation
 
     public string GetDisplayString()
     {
-        return $"{_passenger} - {_confirmationCode} " +
-               $"{_flight}"+
-               $"{_seat}: {_ticket}"+
-               $"{_isCancelled}";
+        string status = _isCancelled ? "Cancelled" : "Confirmed";
+
+        return $"Confirmation: {_confirmationCode}\n" +
+            $"Passenger: {_passenger.GetName()}\n" +
+            $"Flight: {_flight.GetFlightNumber()}\n" +
+            $"Route: {_flight.GetOrigin().GetCode()} -> " +
+            $"{_flight.GetDestination().GetCode()}\n" +
+            $"Departure: {_flight.GetDepartureTime():MMM dd, yyyy hh:mm tt}\n" +
+            $"Seat: {_seat.GetSeatNumber()}\n" +
+            $"Ticket: {_ticket.GetTicketType()}\n" +
+            $"Price: ${_ticket.CalculatePrice():F2}\n" +
+            $"Status: {status}";
+    }
+
+    public Flight GetFlight()
+    {
+        return _flight;
+    }
+
+    public Passenger GetPassenger()
+    {
+        return _passenger;
+    }
+
+    public Seat GetSeat()
+    {
+        return _seat;
+    }
+
+    public Ticket GetTicket()
+    {
+        return _ticket;
+    }
+
+    public bool IsCancelled()
+    {
+        return _isCancelled;
     }
 
 }

@@ -1,4 +1,4 @@
-class Flight
+public class Flight
 {
     private string _flightNumber;
     private Airport _origin;
@@ -14,7 +14,15 @@ class Flight
         _destination = destination;
         _departureTime = departureTime;
         _basePrice = basePrice;
-        // _seats = seats;
+        _seats = new List<Seat>();
+
+        for (int row = 1; row <= 10; row++)
+        {
+            for (char column = 'A'; column <= 'F'; column++)
+            {
+                _seats.Add(new Seat($"{row}{column}"));
+            }
+        }
     }
 
 
@@ -57,5 +65,26 @@ class Flight
     public decimal GetBasePrice()
     {
         return _basePrice;
+    }
+
+
+    public string GetFlightNumber()
+    {
+        return _flightNumber;
+    }
+
+    public Airport GetOrigin()
+    {
+        return _origin;
+    }
+
+    public Airport GetDestination()
+    {
+        return _destination;
+    }
+
+    public DateTime GetDepartureTime()
+    {
+        return _departureTime;
     }
 }

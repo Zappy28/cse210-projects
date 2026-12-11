@@ -6,13 +6,7 @@ class Program
     
     static void Main(string[] args)
     {
-        Console.WriteLine("===== AIRLINE RESERVATION SYSTEM TEST =====\n");
-
-        // ========================================
-        // TEST 1: AIRPORTS
-        // ========================================
-        Console.WriteLine("===== TEST 1: AIRPORTS =====");
-
+        //AIRPORT CREATION
         Airport slc = new Airport(
             "SLC",
             "Salt Lake City International Airport",
@@ -25,124 +19,49 @@ class Program
             "Denver"
         );
 
-        Console.WriteLine(slc.GetDisplayString());
-        Console.WriteLine(den.GetDisplayString());
-
-
-        // ========================================
-        // TEST 2: PASSENGERS
-        // ========================================
-        Console.WriteLine("\n===== TEST 2: PASSENGERS =====");
-
-        Passenger passenger1 = new Passenger(
-            "PAS001",
-            "John Smith",
-            "john@example.com"
+        Airport lax = new Airport(
+            "LAX",
+            "Los Angeles Internation Airport",
+            "Los Angeles"
         );
 
-        Passenger passenger2 = new Passenger(
-            "PAS002",
-            "Jane Doe",
-            "jane@example.com"
+        Airport ida = new Airport(
+            "IDA",
+            "Idaho Falls Regional Airport",
+            "Idaho Falls"
         );
 
-        Console.WriteLine(passenger1.GetDisplayString());
-        Console.WriteLine(passenger2.GetDisplayString());
-
-
-        // ========================================
-        // TEST 3: SEATS
-        // ========================================
-        Console.WriteLine("\n===== TEST 3: SEATS =====");
-
-        Seat seat1 = new Seat("1A");
-        Seat seat2 = new Seat("1B");
-        Seat seat3 = new Seat("1C");
-
-        Console.WriteLine($"Seat {seat1.GetSeatNumber()} available: {seat1.IsAvailable()}");
-
-        bool firstReservation = seat1.Reserve();
-        Console.WriteLine($"First reservation successful: {firstReservation}");
-        Console.WriteLine($"Seat available after booking: {seat1.IsAvailable()}");
-
-        bool secondReservation = seat1.Reserve();
-        Console.WriteLine($"Second reservation successful: {secondReservation}");
-
-        seat1.Release();
-        Console.WriteLine($"Seat available after release: {seat1.IsAvailable()}");
-
-
-        // ========================================
-        // TEST 4: FLIGHTS
-        // ========================================
-        Console.WriteLine("\n===== TEST 4: FLIGHTS =====");
-
-        Flight flight1 = new Flight(
-            "SK101",
-            slc,
-            den,
-            new DateTime(2026, 12, 15, 8, 30, 0),
-            299.00m
+        Airport phx = new Airport(
+            "PHX",
+            "Phoenix Sky Harbor International Airport",
+            "Phoenix"
         );
 
-        Flight flight2 = new Flight(
-            "SK205",
-            den,
-            slc,
-            new DateTime(2026, 12, 20, 14, 45, 0),
-            249.00m
-        );
+        //FLIGHT CREATION
 
-        Console.WriteLine(flight1.GetDisplayString());
-        Console.WriteLine(flight2.GetDisplayString());
-
-        Console.WriteLine($"Flight 1 base price: ${flight1.GetBasePrice():F2}");
-
-        // Seat collection tests will be added once
-        // Flight initializes its list of seats.
-
-
-        // ========================================
-        // TEST 5: TICKET INHERITANCE
-        // ========================================
-        Console.WriteLine("\n===== TEST 5: TICKETS =====");
-
-        List<Ticket> tickets = new List<Ticket>
+        List<Flight> flights = new List<Flight>
         {
-            new EconomyTicket(flight1.GetBasePrice()),
-            new BuisnessTicket(flight1.GetBasePrice()),
-            new FirstClassTicket(flight1.GetBasePrice())
+            new Flight("SK101", slc, den, new DateTime(2026, 12, 15, 8, 30, 0), 189m),
+            new Flight("SK205", den, slc, new DateTime(2027, 1, 5, 10, 15, 0), 119m),
+            new Flight("LM206", den, lax, new DateTime(2027, 2, 20, 12, 0, 0), 299m),
+            new Flight("EL501", den, ida, new DateTime(2027, 1, 15, 16, 30, 0), 249m),
+            new Flight("VK206", lax, phx, new DateTime(2027, 4, 12, 12, 0, 0), 315m)
         };
 
-        foreach (Ticket ticket in tickets)
-        {
-            Console.WriteLine(
-                $"Type: {ticket.GetTicketType()} | " +
-                $"Price: ${ticket.CalculatePrice():F2} | " +
-                $"Baggage Allowance: {ticket.GetBaggageAllowance()} bags"
-            );
-        }
+        //PASSENGER
+        List<Passenger> passengers = new List<Passenger>();
+        List<Reservation> reservations = new List<Reservation>();
+
+        //CREATE AIRLINE SYS
+        AirlineSystem airlineSystem = new AirlineSystem(
+            flights,
+            passengers,
+            reservations
+        );
+
+        airlineSystem.run();
 
 
-        // ========================================
-        // TEST 6: POLYMORPHISM
-        // ========================================
-        Console.WriteLine("\n===== TEST 6: POLYMORPHISM =====");
-
-        foreach (Ticket ticket in tickets)
-        {
-            Console.WriteLine(
-                $"{ticket.GetType().Name} overrides CalculatePrice(): " +
-                $"${ticket.CalculatePrice():F2}"
-            );
-        }
-
-
-        // ========================================
-        // FINISHED
-        // ========================================
-        Console.WriteLine("\n===== TESTING COMPLETE =====");
-        Console.WriteLine("Press Enter to exit...");
-        Console.ReadLine();
+        
     }
 }

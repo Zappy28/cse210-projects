@@ -1,4 +1,4 @@
-class Seat
+public class Seat
 {
     private string _seatNumber;
     private bool _isReserved;

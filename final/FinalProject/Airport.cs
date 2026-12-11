@@ -1,4 +1,4 @@
-class Airport
+public class Airport
 {
     private string _code;
     private string _name;
